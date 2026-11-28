@@ -1,547 +1,240 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rajendra Kishan | AI Researcher & Engineer</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --emerald-glow: #10b981;
-            --bg-dark: #0f172a;
-            --glass: rgba(30, 41, 59, 0.7);
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: #f8fafc;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .glass-card {
-            background: var(--glass);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-        }
-
-        .glow-card {
-            position: relative;
-            overflow: hidden;
-            border-radius: 0.75rem;
-            z-index: 1;
-        }
-
-        .glow-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(
-                transparent, 
-                transparent, 
-                transparent, 
-                var(--emerald-glow)
-            );
-            animation: rotate 4s linear infinite;
-            z-index: -2;
-        }
-
-        .glow-card::after {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            background: #1e293b;
-            border-radius: 0.7rem;
-            z-index: -1;
-        }
-
-        @keyframes rotate {
-            100% { transform: rotate(360deg); }
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 1.2rem;
-            background: var(--emerald-glow);
-            margin-left: 5px;
-            animation: blink 1s infinite;
-            vertical-align: middle;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        .progress-bar {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .progress-fill {
-            height: 100%;
-            background: var(--emerald-glow);
-            box-shadow: 0 0 10px var(--emerald-glow);
-            transition: width 1.5s ease-in-out;
-        }
-
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-track { background: var(--bg-dark); }
-        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--emerald-glow); }
-    </style>
-</head>
-<body class="selection:bg-emerald-500/30 selection:text-emerald-300">
-
-    <nav class="fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-card border-none rounded-none">
-        <div class="text-emerald-400 font-bold tracking-tighter text-xl">
-            <i class="fas fa-terminal mr-2"></i>RK_RESEARCH
-        </div>
-        <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest text-slate-400">
-            <a href="#hero" class="hover:text-emerald-400 transition-colors">Home</a>
-            <a href="#experience" class="hover:text-emerald-400 transition-colors">Experience</a>
-            <a href="#experiments" class="hover:text-emerald-400 transition-colors">Research</a>
-            <a href="#projects" class="hover:text-emerald-400 transition-colors">Projects</a>
-            <a href="#contact" class="hover:text-emerald-400 transition-colors">Connect</a>
-        </div>
-    </nav>
-
-    <section id="hero" class="min-h-screen flex flex-col justify-center items-center px-6 pt-20">
-        <div class="w-full max-w-4xl glass-card rounded-xl overflow-hidden shadow-2xl">
-            <div class="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-white/10">
-                <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
-                <span class="ml-4 text-xs text-slate-500 font-mono">guest@research-node: ~</span>
-            </div>
-            
-            <div class="p-8 md:p-12 min-h-[400px]">
-                <div class="text-emerald-500 mb-4">$ whoami</div>
-                <h1 class="text-3xl md:text-5xl font-bold mb-6">
-                    Rajendra Kishan <br>
-                    <span class="text-slate-500 text-2xl md:text-3xl">AI Researcher & Software Engineer</span>
-                </h1>
-                
-                <div class="text-slate-300 text-lg md:text-xl leading-relaxed">
-                    <span class="text-emerald-500 mr-2">$</span>
-                    <span id="typewriter-text"></span><span class="cursor"></span>
-                </div>
-
-                <div class="mt-12 flex gap-4">
-                    <a href="#projects" class="px-6 py-2 bg-emerald-600/20 border border-emerald-500/50 text-emerald-400 hover:bg-emerald-500 hover:text-slate-900 transition-all text-sm uppercase tracking-widest">
-                        Execute_Portfolio
-                    </a>
-                    <a href="#contact" class="px-6 py-2 border border-slate-700 text-slate-400 hover:border-emerald-500/50 hover:text-emerald-400 transition-all text-sm uppercase tracking-widest">
-                        Establish_Link
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="py-24 px-6 max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-16">
-            <h2 class="text-2xl font-bold text-emerald-400 uppercase tracking-widest">Work_History</h2>
-            <div class="h-[1px] flex-grow bg-slate-800"></div>
-        </div>
-
-        <div class="relative border-l-2 border-slate-800 ml-4 md:ml-8 space-y-12">
-            <div class="relative pl-8 md:pl-12">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-emerald-500 shadow-[0_0_10px_#10b981]"></div>
-                <div class="glass-card p-6 rounded-lg hover:border-emerald-500/30 transition-all group">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                        <div>
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">AI Engineer</h3>
-                            <p class="text-emerald-500 text-sm font-bold">@ ai&amp; (UnsungFields Co.)</p>
-                        </div>
-                        <span class="text-xs font-mono px-3 py-1 bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 rounded-full w-fit">
-                            FEB 2025 — PRESENT
-                        </span>
-                    </div>
-                    <ul class="text-sm text-slate-400 space-y-2 list-none">
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Building the company&#39;s LLM inference platform and its chat application as an AI engineer.</li>
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Designing and running agentic benchmarks that evaluate how models plan, call tools, and complete multi-step tasks.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="relative pl-8 md:pl-12">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-800 group-hover:bg-emerald-500 transition-colors"></div>
-                <div class="glass-card p-6 rounded-lg hover:border-emerald-500/30 transition-all group">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                        <div>
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">Engineer - System Support</h3>
-                            <p class="text-emerald-500 text-sm font-bold">@ Millennium IT ESP</p>
-                        </div>
-                        <span class="text-xs font-mono px-3 py-1 bg-slate-800 text-slate-400 border border-white/5 rounded-full w-fit">
-                            JAN 2024 — JAN 2025
-                        </span>
-                    </div>
-                    <ul class="text-sm text-slate-400 space-y-2 list-none">
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Managed high-availability infrastructure and multi-engine database environments (Oracle, PostgreSQL, SQL Server).</li>
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Executed critical database maintenance, performance tuning, and switchover procedures for enterprise clients.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="relative pl-8 md:pl-12">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-800"></div>
-                <div class="glass-card p-6 rounded-lg hover:border-emerald-500/30 transition-all group">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                        <div>
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">MAS Executive</h3>
-                            <p class="text-emerald-500 text-sm font-bold">@ Bharti Airtel Ltd.</p>
-                        </div>
-                        <span class="text-xs font-mono px-3 py-1 bg-slate-800 text-slate-400 border border-white/5 rounded-full w-fit">
-                            MAR 2023 — JUN 2023
-                        </span>
-                    </div>
-                    <ul class="text-sm text-slate-400 space-y-2 list-none">
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Developed automated transactional reporting systems using MS Access and advanced Excel functions.</li>
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Architected SQL functions and procedures to optimize ETL pipelines for large-scale data ingestion.</li>
-                    </ul>
-                </div>
-            </div>
-            
-            <div class="relative pl-8 md:pl-12">
-                <div class="absolute -left-[9px] top-0 w-4 h-4 rounded-full bg-slate-700 border-2 border-slate-800"></div>
-                <div class="glass-card p-6 rounded-lg hover:border-emerald-500/30 transition-all group">
-                    <div class="flex flex-col md:flex-row md:items-center justify-between mb-4 gap-2">
-                        <div>
-                            <h3 class="text-xl font-bold text-white group-hover:text-emerald-400 transition-colors">Intern Data Engineer</h3>
-                            <p class="text-emerald-500 text-sm font-bold">@ Kaayaltek Solutions</p>
-                        </div>
-                        <span class="text-xs font-mono px-3 py-1 bg-slate-800 text-slate-400 border border-white/5 rounded-full w-fit">
-                            JUL 2022 — DEC 2022
-                        </span>
-                    </div>
-                    <ul class="text-sm text-slate-400 space-y-2 list-none">
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Designed and implemented robust ETL processes using SQL Server Integration Services (SSIS).</li>
-                        <li class="flex gap-2"><span class="text-emerald-500">></span> Optimized data transformation workflows to ensure integrity during cross-format ingestion.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="experiments" class="py-24 px-6 max-w-6xl mx-auto">
-        <div class="flex items-center gap-4 mb-12">
-            <h2 class="text-2xl font-bold text-emerald-400 uppercase tracking-widest">Active_Research</h2>
-            <div class="h-[1px] flex-grow bg-slate-800"></div>
-            <span class="text-xs text-slate-500">LIVE_STATUS</span>
-        </div>
-
-        <div class="grid md:grid-cols-2 gap-8">
-            <div class="glass-card p-6 rounded-lg">
-                <div class="flex justify-between mb-2 items-end">
-                    <span class="text-emerald-300 font-bold">LLM Fine-Tuning (Tiny-Llama-1.1B)</span>
-                    <span class="text-xs text-slate-500">15% Complete</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 15%"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4 leading-relaxed italic">
-                    Optimizing domain-specific reasoning capabilities using Parameter-Efficient Fine-Tuning (PEFT) and LoRA.
-                </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-lg">
-                <div class="flex justify-between mb-2 items-end">
-                    <span class="text-emerald-300 font-bold">Distributed Inference Orchestrator</span>
-                    <span class="text-xs text-slate-500">10% Complete</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 10%"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4 leading-relaxed italic">
-                    Developing a Python-based engine for sharding generative models across heterogeneous edge devices.
-                </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-lg">
-                <div class="flex justify-between mb-2 items-end">
-                    <span class="text-emerald-300 font-bold">Project Echo (Whisper GUI)</span>
-                    <span class="text-xs text-slate-500">10% Complete</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 10%"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4 leading-relaxed italic">
-                    A high-performance GUI tool enabling real-time transcription and translation using OpenAI Whisper models.
-                </p>
-            </div>
-
-            <div class="glass-card p-6 rounded-lg">
-                <div class="flex justify-between mb-2 items-end">
-                    <span class="text-emerald-300 font-bold">No-Code Finetuning UI</span>
-                    <span class="text-xs text-slate-500">10% Complete</span>
-                </div>
-                <div class="progress-bar">
-                    <div class="progress-fill" style="width: 10%"></div>
-                </div>
-                <p class="text-xs text-slate-400 mt-4 leading-relaxed italic">
-                    Streamlining the AI lifecycle with a graphical interface to perform complex finetuning without writing code.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="py-24 px-6 bg-slate-900/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="flex flex-col items-center mb-16 text-center">
-                <h2 class="text-3xl font-bold text-white mb-4">Core Projects</h2>
-                <p class="text-slate-400 max-w-xl">AI agents, hackathon builds, and full-stack implementations.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-brain"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">ARC-AGI-3 Agent</h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">Local vision-language agent (Qwen3-VL) for ARC Prize 2026 interactive tasks: perception, planning, and action loops running on consumer hardware.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#Python</span>
-                            <span class="text-emerald-400">#Qwen3-VL</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-route"></i>
-                        </div>
-                        <div class="text-[10px] font-mono uppercase tracking-widest text-emerald-400 mb-2">3rd place · Gemini AI Hackathon @ Google Japan</div>
-                        <h3 class="text-xl font-bold mb-3 text-white"><a href="https://github.com/kishan20-00/Disaster-copilot" target="_blank" rel="noopener" class="hover:text-emerald-400 transition-colors">SafeRoute-AI</a></h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">Agentic disaster co-pilot that plans barrier-free evacuation routes for vulnerable residents, using coordinated Gemini agents with a human-approval gate.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#Gemini</span>
-                            <span class="text-emerald-400">#TypeScript</span>
-                            <span class="text-emerald-400">#PWA</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-language"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Kaizen</h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">Mastery-based Japanese learning app: kana and JLPT N5 kanji with stroke order, adaptive drills, and spaced-repetition flashcards. Local-first progress, optional sync to your own Google Drive.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#NextJS</span>
-                            <span class="text-emerald-400">#TypeScript</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">PathWay</h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">A specialized learning management and progress tracking tool for differently-abled students.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#PyTorch</span>
-                            <span class="text-emerald-400">#ViteJS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-plane-departure"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">HolidaySri</h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">An international e-Commerce platform facilitating localized hotel reservations across Sri Lanka.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#NodeJS</span>
-                            <span class="text-emerald-400">#ReactJS</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="glow-card h-80">
-                    <div class="p-8 flex flex-col h-full">
-                        <div class="text-emerald-500 mb-4 text-2xl">
-                            <i class="fas fa-baby"></i>
-                        </div>
-                        <h3 class="text-xl font-bold mb-3 text-white">Baby Bump</h3>
-                        <p class="text-sm text-slate-400 mb-6 flex-grow">A comprehensive tracking suite for expectant mothers to monitor prenatal development milestones.</p>
-                        <div class="flex gap-4 text-xs font-mono">
-                            <span class="text-emerald-400">#Python</span>
-                            <span class="text-emerald-400">#React-Native</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="py-24 px-6">
-        <div class="max-w-3xl mx-auto">
-            <div class="glass-card rounded-xl overflow-hidden shadow-2xl">
-                <div class="bg-slate-800 px-4 py-2 flex items-center justify-between border-b border-white/10">
-                    <div class="flex items-center gap-2">
-                        <div class="w-3 h-3 rounded-full bg-red-500/50"></div>
-                        <div class="w-3 h-3 rounded-full bg-yellow-500/50"></div>
-                        <div class="w-3 h-3 rounded-full bg-green-500/50"></div>
-                        <span class="ml-4 text-xs text-slate-500 font-mono">connect.sh — 80x24</span>
-                    </div>
-                    <span class="text-[10px] text-slate-600 uppercase tracking-widest font-bold">Encrypted Channel</span>
-                </div>
-                
-                <div id="terminal-window" class="p-8 font-mono text-sm h-[400px] overflow-y-auto">
-                    <div class="text-slate-500 mb-4">Initializing outbound communication channel...</div>
-                    <div class="text-emerald-500 mb-2">System: Channel established. Waiting for input.</div>
-                    <div class="text-slate-400 mb-2">Tip: Fastest secure channel &rarr; Signal <a href="https://signal.me/#eu/zNO6RoK3gjp8zz9kkEF3BSNwSWCWFqPcgU81QrNnOY420Tv4Y4ZP77H0OzA9Gb86" target="_blank" rel="noopener" class="text-emerald-400 underline hover:text-emerald-300">@Rajendra.09</a> &middot; type <span class="text-emerald-400">'signal'</span> for details.</div>
-                    
-                    <div id="chat-history" class="space-y-2"></div>
-                    
-                    <div class="mt-4 flex">
-                        <span class="text-emerald-500 mr-2">guest@remote:~$</span>
-                        <input type="text" id="terminal-input" class="bg-transparent border-none outline-none flex-grow text-white w-full" placeholder="type 'help'...">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="py-12 border-t border-slate-800 text-center text-slate-600 text-[10px] uppercase tracking-[0.3em]">
-        Design_System_v2.1 // Emerald_Glass_Engine // 2026
-    </footer>
-
-    <script>
-
-        if (history.scrollRestoration) {
-        history.scrollRestoration = 'manual';
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kishan Rajendra</title>
+  <meta name="description" content="Kishan Rajendra, Member of Technical Staff at ai&amp;. I build software that puts large language models to work for real people.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --text: #1b1b19;
+      --muted: #6b6a64;
+      --rule: #e4e2db;
+      --accent: #2f5d50;
+      --accent-soft: #e6eee9;
+      color-scheme: light;
     }
-    window.scrollTo(0, 0);
-    
-        // --- TYPEWRITER EFFECT ---
-        const phrases = [
-            "Optimizing inference for edge devices...",
-            "Fine-tuning LLMs on proprietary datasets...",
-            "Researching generative architecture...",
-            "Building scalable neural pipelines...",
-            "Bridging machine learning and production code."
-        ];
-        
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const speed = 70;
-        const element = document.getElementById('typewriter-text');
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121311;
+        --surface: #1a1b19;
+        --text: #ecebe6;
+        --muted: #9a998f;
+        --rule: #2a2b27;
+        --accent: #8fbfae;
+        --accent-soft: #1e2a25;
+        color-scheme: dark;
+      }
+    }
 
-        function type() {
-            const currentPhrase = phrases[phraseIndex];
-            
-            if (isDeleting) {
-                element.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                element.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-            }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 16px/1.65 "Inter", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px; }
+    a:hover { color: var(--accent); text-decoration-color: currentColor; }
 
-            let typeSpeed = speed;
-            if (isDeleting) typeSpeed /= 2;
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
 
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                isDeleting = true;
-                typeSpeed = 2500; 
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typeSpeed = 500;
-            }
+    header.top {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+    }
+    header.top .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+    .brand { font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+    nav { display: flex; gap: 24px; font-size: 14px; color: var(--muted); }
+    nav a { text-decoration: none; }
 
-            setTimeout(type, typeSpeed);
-        }
+    .hero { padding: 88px 0 72px; }
+    .portrait {
+      display: block;
+      width: 112px; height: 112px; border-radius: 50%;
+      object-fit: cover; object-position: 50% 38%;
+      border: 1px solid var(--rule);
+      margin-bottom: 28px;
+    }
+    h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 400; letter-spacing: -0.015em; margin: 0; }
+    h1 { font-size: clamp(40px, 7vw, 56px); line-height: 1.05; }
+    .role { margin: 14px 0 0; font-size: 17px; color: var(--muted); }
+    .lede { margin: 28px 0 0; font-size: 19px; line-height: 1.6; max-width: 620px; }
+    .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+    .btn {
+      display: inline-block; padding: 9px 16px; border-radius: 999px;
+      border: 1px solid var(--rule); background: var(--surface);
+      font-size: 14px; font-weight: 500; text-decoration: none;
+    }
+    .btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
+    .btn.primary:hover { color: var(--bg); opacity: 0.88; }
 
-        // --- TERMINAL LOGIC ---
-        const terminalInput = document.getElementById('terminal-input');
-        const chatHistory = document.getElementById('chat-history');
-        const terminalWindow = document.getElementById('terminal-window');
+    section { padding: 56px 0; border-top: 1px solid var(--rule); }
+    .label { font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0 0 32px; }
 
-        terminalInput.addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') {
-                const val = this.value.trim();
-                if (!val) return;
+    .row { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 20px 0; }
+    .row + .row { border-top: 1px dashed var(--rule); }
+    .when { font-size: 14px; color: var(--muted); padding-top: 3px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 24px; line-height: 1.25; }
+    .org { color: var(--muted); font-size: 15px; margin-top: 2px; }
 
-                const userLine = document.createElement('div');
-                userLine.innerHTML = `<span class="text-emerald-500">guest@remote:~$</span> <span class="text-white">${val}</span>`;
-                chatHistory.appendChild(userLine);
+    .award {
+      display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 500;
+    }
+    .desc { margin: 10px 0 0; }
+    .stack { margin-top: 8px; font-size: 13px; color: var(--muted); }
 
-                const response = document.createElement('div');
-                response.className = 'text-slate-400 italic mt-1 mb-3';
-                
-                const cmd = val.toLowerCase();
-                if (cmd === 'help') {
-                    response.innerHTML = `Available commands: <br> - signal : Open secure chat channel<br> - send [email] : Log your contact info<br> - clear : Flush buffer<br> - status : System health check<br> - social : Display social nodes`;
-                } else if (cmd.startsWith('send ')) {
-                    // Logic for real contact goes here (e.g., fetch API call)
-                    response.innerHTML = `<span class="text-emerald-400">Success:</span> Signal received from ${val.split(' ')[1]}. Communication logged.`;
-                } else if (cmd === 'clear') {
-                    chatHistory.innerHTML = '';
-                    response.innerHTML = 'Terminal cleared.';
-                } else if (cmd === 'status') {
-                    response.innerHTML = 'All systems nominal. Neural engines online. Mood: Highly Caffeinated.';
-                } else if (cmd === 'social') {
-                    response.innerHTML = 'Signal: <a href="https://signal.me/#eu/zNO6RoK3gjp8zz9kkEF3BSNwSWCWFqPcgU81QrNnOY420Tv4Y4ZP77H0OzA9Gb86" target="_blank" rel="noopener" class="text-emerald-400 underline hover:text-emerald-300">@Rajendra.09</a> (preferred) <br> LinkedIn: /in/rajendra-kishan-1159071a5/ <br> GitHub: /kishan20-00';
-                } else if (cmd === 'signal') {
-                    response.innerHTML = `<span class="text-emerald-400">Secure channel online.</span> Signal username: <span class="text-white">Rajendra.09</span><br>&rarr; <a href="https://signal.me/#eu/zNO6RoK3gjp8zz9kkEF3BSNwSWCWFqPcgU81QrNnOY420Tv4Y4ZP77H0OzA9Gb86" target="_blank" rel="noopener" class="text-emerald-400 underline hover:text-emerald-300">Open chat on Signal</a> (or search the username in-app)<br><span class="text-slate-500">Spam-resistant &middot; end-to-end encrypted &middot; no phone number needed.</span>`;
-                } else {
-                    response.innerHTML = `Command not found: ${val}. Type 'help' for available procedures.`;
-                }
+    .contact p { margin: 0; font-size: 19px; max-width: 560px; }
+    .contact .links { margin-top: 24px; }
 
-                chatHistory.appendChild(response);
-                this.value = '';
-                terminalWindow.scrollTop = terminalWindow.scrollHeight;
-            }
-        });
+    footer { border-top: 1px solid var(--rule); padding: 32px 0 48px; font-size: 13px; color: var(--muted); }
 
-        // --- INITIALIZE ---
-        window.onload = () => {
-            type();
-            
-            // Progress Bar Animation on Scroll
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const bar = entry.target.querySelector('.progress-fill');
-                        if (bar) {
-                            const targetWidth = bar.style.width;
-                            bar.style.width = '0%';
-                            setTimeout(() => {
-                                bar.style.width = targetWidth;
-                            }, 100);
-                        }
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.3 });
+    @media (max-width: 600px) {
+      nav { gap: 16px; }
+      .hero { padding: 56px 0 48px; }
+      .lede, .contact p { font-size: 17px; }
+      .row { grid-template-columns: 1fr; gap: 4px; }
+    }
+  </style>
+</head>
+<body>
 
-            document.querySelectorAll('#experiments .glass-card').forEach(card => {
-                if (card.querySelector('.progress-fill')) {
-                    observer.observe(card);
-                }
-            });
-        };
-    </script>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#">Kishan Rajendra</a>
+      <nav>
+        <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <div class="hero">
+      <img class="portrait" src="photo.jpg" alt="Photo of Kishan Rajendra" width="112" height="112">
+      <h1>Kishan Rajendra</h1>
+      <p class="role">Member of Technical Staff at ai&amp; &middot; Japan</p>
+      <p class="lede">I build software that puts large language models to work for real people: the interface, the tools models use, and the backends that serve them. Before that I worked on databases, data pipelines and machine learning.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:kishansteve@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/kishan20" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/kishan20-00" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <section id="experience">
+      <h2 class="label">Experience</h2>
+
+      <div class="row">
+        <div class="when">Feb 2025 – Now</div>
+        <div>
+          <h3>Member of Technical Staff</h3>
+          <div class="org">ai&amp; &middot; Japan</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">Jan 2024 – Jan 2025</div>
+        <div>
+          <h3>Engineer, System Support</h3>
+          <div class="org">Millennium IT ESP &middot; Sri Lanka</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">Mar 2023 – Jun 2023</div>
+        <div>
+          <h3>MAS Executive</h3>
+          <div class="org">Bharti Airtel &middot; Sri Lanka</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">Jul 2022 – Dec 2022</div>
+        <div>
+          <h3>Data Engineering Intern</h3>
+          <div class="org">Kaayaltek Solutions &middot; Sri Lanka</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <h2 class="label">Selected work</h2>
+
+      <div class="row">
+        <div class="when">2026</div>
+        <div>
+          <h3>SafeRoute AI</h3>
+          <span class="award">3rd place, Gemini AI Hackathon at Google Japan</span>
+          <p class="desc">Plans step-free evacuation routes for vulnerable residents during a disaster. Several Gemini agents work together, and a person approves each plan.</p>
+          <div class="stack">TypeScript &middot; Gemini</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2026</div>
+        <div>
+          <h3>Kaizen</h3>
+          <p class="desc">A Japanese learning app: kana and JLPT N5 kanji with stroke order, adaptive drills and spaced-repetition flashcards. Progress stays on your device, with optional sync to your own Google Drive.</p>
+          <div class="stack">Next.js &middot; TypeScript</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2026</div>
+        <div>
+          <h3>LLM fine-tuning recipes</h3>
+          <p class="desc">Sample scripts for fine-tuning language models across model families and techniques.</p>
+          <div class="stack">Python</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2024</div>
+        <div>
+          <h3>HolidaySri</h3>
+          <p class="desc">A booking platform for hotels across Sri Lanka.</p>
+          <div class="stack">React &middot; Node.js</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="when">2023</div>
+        <div>
+          <h3>Baby Bump</h3>
+          <p class="desc">Helps expectant mothers follow their baby's development week by week.</p>
+          <div class="stack">Python &middot; React Native</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2 class="label">Contact</h2>
+      <p>The best way to reach me is email. I'm happy to talk about LLM products, agents and backend systems.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:kishansteve@gmail.com">kishansteve@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/kishan20" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 Kishan Rajendra</div>
+  </footer>
+
 </body>
 </html>
